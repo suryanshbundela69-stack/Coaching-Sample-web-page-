@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Mind Classes - Master Mind Builds Master of World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --secondary: #0f172a;
+            --accent: #7c3aed;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --border: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: #fff;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Aleo', serif;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER & NAVIGATION */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            font-family: 'Aleo', serif;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 60px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ffffff" opacity="0.05" width="1200" height="600"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content .tagline {
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(124, 58, 237, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(124, 58, 237, 0.8); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* SEARCH BAR */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+            background: #fff;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            pointer-events: none;
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--accent);
+            cursor: pointer;
+            display: none;
+            font-size: 1.2rem;
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 2px solid var(--border);
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .suggestion-item {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .suggestion-item:hover {
+            background: var(--light);
+        }
+
+        .suggestion-item.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        /* ABOUT SECTION */
+        #about {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.15);
+        }
+
+        .about-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .about-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        /* TEAM SECTION */
+        #team {
+            background: #fff;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-member {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(124, 58, 237, 0.2);
+        }
+
+        .team-member-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+        }
+
+        .team-member-info {
+            padding: 1.5rem;
+        }
+
+        .team-member-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .team-member-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ACHIEVERS SECTION */
+        #achievers {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
+        }
+
+        .achiever-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .achiever-card:hover {
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .achiever-content {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1.5rem;
+            padding: 2rem;
+            align-items: start;
+        }
+
+        .achiever-img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .achiever-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+        }
+
+        .achiever-achievement {
+            color: var(--accent);
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .achiever-testimonial {
+            color: #666;
+            font-style: italic;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border);
+        }
+
+        /* FEATURES GRID */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* PRICING SECTION */
+        #pricing {
+            background: #fff;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .pricing-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+
+        .price-period {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* CONTACT SECTION */
+        #contact {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            color: #fff;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h3 {
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* CATEGORY PANEL */
+        #categories {
+            background: #fff;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .category-card {
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .category-card:hover::before {
+            left: 0;
+        }
+
+        .category-card:hover {
+            color: #fff;
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .category-card:hover i {
+            color: #fff;
+        }
+
+        .category-card h3 {
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .category-card:hover h3 {
+            color: #fff;
+        }
+
+        .category-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .category-card:hover p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .view-more-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .category-card:hover .view-more-btn {
+            background: #fff;
+            color: var(--accent);
+        }
+
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease-out;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* AUTH PANEL */
+        #authPanel {
+            display: none;
+        }
+
+        .user-dashboard {
+            display: none;
+        }
+
+        .user-dashboard.show {
+            display: block;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .dashboard-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* ADMIN PANEL */
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.show {
+            display: block;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .admin-tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            color: #666;
+        }
+
+        .admin-tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .admin-tab-content {
+            display: none;
+        }
+
+        .admin-tab-content.show {
+            display: block;
+        }
+
+        /* PRODUCTS SECTION */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.2);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--secondary);
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--secondary);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem;
+            }
+
+            .nav-menu.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .team-grid,
+            .achiever-card,
+            .pricing-grid,
+            .contact-grid,
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achiever-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .search-input {
+                font-size: 1rem;
+            }
+
+            h1 { font-size: 1.5rem; }
+        }
+
+        /* ANIMATIONS */
+        .loading {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .success-message {
+            background: #10b981;
+            color: #fff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1.5rem 0;
+        }
+
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 100%;
+            padding: 2rem 0;
+            border-left: 2px solid var(--border);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--primary), var(--accent));
+            margin: 0 0.5rem;
+            border-radius: 4px 4px 0 0;
+            min-height: 20px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .bar:hover {
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            white-space: nowrap;
+        }
+
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(30, 64, 175, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Master Mind</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#about">About</a>
+                <a href="#team">Team</a>
+                <a href="#achievers">Achievers</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#categories">Categories</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" id="loginBtn" onclick="showLoginModal()">Login</button>
+                <button class="btn btn-primary" id="signupBtn" onclick="showSignupModal()">Signup</button>
+                <button class="btn btn-secondary" id="logoutBtn" style="display: none;" onclick="logout()">Logout</button>
+            </div>
+            <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Master Mind Classes</h1>
+            <p class="tagline">Master Mind Builds Master of World</p>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search courses, teachers, topics...">
+                <button class="search-clear" id="searchClear" onclick="clearSearch()">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+            <div class="hero-buttons">
+                <button class="btn btn-primary btn-large" onclick="scrollTo('team')">Meet Our Team</button>
+                <button class="btn btn-secondary btn-large" onclick="scrollTo('pricing')">View Pricing</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Master Mind Classes</h2>
+                <p>Empowering students to achieve excellence</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-users"></i>
+                    <h3>300+ Students</h3>
+                    <p>Successfully taught and guided towards their goals</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>97% Success Rate</h3>
+                    <p>Students achieving their desired academic and competitive exam results</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-award"></i>
+                    <h3>5+ Years Experience</h3>
+                    <p>Established track record in coaching excellence</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Comprehensive Curriculum</h3>
+                    <p>Classes 9-12, SSC, NEET, JEE, CUET & Railways</p>
+                </div>
+            </div>
+
+            <div class="features-grid" style="margin-top: 4rem;">
+                <div class="feature-card">
+                    <i class="fas fa-question-circle"></i>
+                    <h4>Doubt Classes</h4>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-video"></i>
+                    <h4>Digital Classes</h4>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-pencil-alt"></i>
+                    <h4>Weekly Exams</h4>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-note-sticky"></i>
+                    <h4>Specialized Notes</h4>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-library"></i>
+                    <h4>Library Facilities</h4>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-compass"></i>
+                    <h4>Career Guidance</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM SECTION -->
+    <section id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Expert Team</h2>
+                <p>Dedicated educators shaping future leaders</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%231e40af' width='400' height='400'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='%23fff' text-anchor='middle' dy='.3em'%3ESuryansh Sir%3C/text%3E%3C/svg%3E" alt="Suryansh Sir" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Suryansh Sir</h3>
+                        <p><strong>Director of the Institution</strong></p>
+                        <p>Teaches Accountancy & English with expertise and passion</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%237c3aed' width='400' height='400'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='%23fff' text-anchor='middle' dy='.3em'%3EDevansh Sir%3C/text%3E%3C/svg%3E" alt="Devansh Sir" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Devansh Sir</h3>
+                        <p><strong>Vice Incharge</strong></p>
+                        <p>Teaches Business Studies & Economics with real-world applications</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%2310b981' width='400' height='400'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='%23fff' text-anchor='middle' dy='.3em'%3EDhruv Sir%3C/text%3E%3C/svg%3E" alt="Dhruv Sir" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Dhruv Sir</h3>
+                        <p><strong>Mathematics & Physics Expert</strong></p>
+                        <p>Makes complex concepts easy and enjoyable to learn</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23f59e0b' width='400' height='400'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='%23fff' text-anchor='middle' dy='.3em'%3EHimanshu Sir%3C/text%3E%3C/svg%3E" alt="Himanshu Sir" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Himanshu Sir</h3>
+                        <p><strong>Chemistry & Biology Specialist</strong></p>
+                        <p>Teaches with real experiments and interactive demonstrations</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23e91e63' width='400' height='400'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='%23fff' text-anchor='middle' dy='.3em'%3EShiva Sir%3C/text%3E%3C/svg%3E" alt="Shiva Sir" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Shiva Sir</h3>
+                        <p><strong>Class 9 & 10 Incharge</strong></p>
+                        <p>Dedicated to building strong foundational knowledge</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%239c27b0' width='400' height='400'/%3E%3Ctext x='50%' y='50%' font-size='40' fill='%23fff' text-anchor='middle' dy='.3em'%3ERajdeep Sir%3C/text%3E%3C/svg%3E" alt="Rajdeep Sir" class="team-member-img">
+                    <div class="team-member-info">
+                        <h3>Rajdeep Sir</h3>
+                        <p><strong>Computer Science Specialist</strong></p>
+                        <p>Expert in making technology concepts clear and practical</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVERS SECTION -->
+    <section id="achievers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Brilliant Master Minds</h2>
+                <p>Success stories of dedicated students</p>
+            </div>
+
+            <div class="achiever-card">
+                <div class="achiever-content">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle fill='%231e40af' cx='100' cy='100' r='100'/%3E%3Ctext x='50%' y='50%' font-size='20' fill='%23fff' text-anchor='middle' dy='.3em'%3EDevansh Gupta%3C/text%3E%3C/svg%3E" alt="Devansh Gupta" class="achiever-img">
+                    <div class="achiever-info">
+                        <h3>Devansh Gupta</h3>
+                        <p class="achiever-achievement">🏆 District Topper of Jhansi in Commerce (2026)</p>
+                        <p class="achiever-testimonial">"Master Mind Classes transformed my academic journey. The personalized attention and comprehensive notes made all the difference in achieving the top rank. Highly grateful to the entire team!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achiever-card">
+                <div class="achiever-content">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle fill='%237c3aed' cx='100' cy='100' r='100'/%3E%3Ctext x='50%' y='50%' font-size='20' fill='%23fff' text-anchor='middle' dy='.3em'%3EHimanshu Gupta%3C/text%3E%3C/svg%3E" alt="Himanshu Gupta" class="achiever-img">
+                    <div class="achiever-info">
+                        <h3>Himanshu Gupta</h3>
+                        <p class="achiever-achievement">✅ Cleared CA Foundation in First Attempt</p>
+                        <p class="achiever-testimonial">"The foundation I built at Master Mind Classes was crucial for my CA success. Excellent teaching quality and supportive environment!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achiever-card">
+                <div class="achiever-content">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle fill='%2310b981' cx='100' cy='100' r='100'/%3E%3Ctext x='50%' y='50%' font-size='20' fill='%23fff' text-anchor='middle' dy='.3em'%3EDhruv Rathore%3C/text%3E%3C/svg%3E" alt="Dhruv Rathore" class="achiever-img">
+                    <div class="achiever-info">
+                        <h3>Dhruv Rathore</h3>
+                        <p class="achiever-achievement">🎯 Cleared JEE Mains</p>
+                        <p class="achiever-testimonial">"Master Mind's structured approach and regular mock tests helped me master JEE concepts. Thank you for believing in me!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achiever-card">
+                <div class="achiever-content">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle fill='%23f59e0b' cx='100' cy='100' r='100'/%3E%3Ctext x='50%' y='50%' font-size='20' fill='%23fff' text-anchor='middle' dy='.3em'%3ESimran Rathore%3C/text%3E%3C/svg%3E" alt="Simran Rathore" class="achiever-img">
+                    <div class="achiever-info">
+                        <h3>Simran Rathore</h3>
+                        <p class="achiever-achievement">🎖️ Cleared NDA</p>
+                        <p class="achiever-testimonial">"The discipline and strategic guidance at Master Mind prepared me perfectly for NDA. It's more than just coaching, it's a complete transformation!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="achiever-card">
+                <div class="achiever-content">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle fill='%23e91e63' cx='100' cy='100' r='100'/%3E%3Ctext x='50%' y='50%' font-size='20' fill='%23fff' text-anchor='middle' dy='.3em'%3EPriyanshu%3C/text%3E%3C/svg%3E" alt="Priyanshu Gupta" class="achiever-img">
+                    <div class="achiever-info">
+                        <h3>Priyanshu Gupta</h3>
+                        <p class="achiever-achievement">🏆 District Topper of Jhansi in PCM (2026)</p>
+                        <p class="achiever-testimonial">"Achieving district topper status was a dream, and Master Mind made it reality. The combination of theory and practice is unbeatable!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fees & Timing</h2>
+                <p>Affordable and flexible pricing options</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Class 9 & 10</h3>
+                    <p class="price">₹1,500<span class="price-period">/month</span></p>
+                    <p style="color: #666; margin: 1rem 0;">All subjects included</p>
+                    <button class="btn btn-primary" onclick="scrollTo('contact')">Enroll Now</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <h3>Class 11 (Science & Commerce)</h3>
+                    <p class="price">₹700<span class="price-period">/subject/month</span></p>
+                    <p style="color: #666; margin: 1rem 0;">Flexible subject selection</p>
+                    <button class="btn btn-primary" onclick="scrollTo('contact')">Enroll Now</button>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Class 12 (Science & Commerce)</h3>
+                    <p class="price">₹900<span class="price-period">/subject/month</span></p>
+                    <p style="color: #666; margin: 1rem 0;">Board + Competitive prep</p>
+                    <button class="btn btn-primary" onclick="scrollTo('contact')">Enroll Now</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%); padding: 2rem; border-radius: 12px;">
+                <h3 style="margin-bottom: 1.5rem;">⏰ Class Timing Schedule</h3>
+                <div class="pricing-grid">
+                    <div style="background: #fff; padding: 1.5rem; border-radius: 10px; text-align: center;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Class 9 & 11</h4>
+                        <p style="font-size: 1.2rem; font-weight: 600; color: var(--accent);">2:00 PM - 4:00 PM</p>
+                    </div>
+                    <div style="background: #fff; padding: 1.5rem; border-radius: 10px; text-align: center;">
+                        <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Class 10 & 12</h4>
+                        <p style="font-size: 1.2rem; font-weight: 600; color: var(--accent);">4:00 PM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section id="categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore Categories</h2>
+                <p>Everything you need for academic excellence</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" onclick="scrollTo('team')">
+                    <i class="fas fa-chalkboard-user"></i>
+                    <h3>Our Team</h3>
+                    <p>Meet our expert faculty members</p>
+                    <button class="view-more-btn">View More</button>
+                </div>
+
+                <div class="category-card" onclick="scrollTo('achievers')">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Our Achievers</h3>
+                    <p>Success stories of brilliant students</p>
+                    <button class="view-more-btn">View More</button>
+                </div>
+
+                <div class="category-card" onclick="showModal('scholarshipModal')">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Scholarships</h3>
+                    <p>Get financial assistance & rewards</p>
+                    <button class="view-more-btn">View More</button>
+                </div>
+
+                <div class="category-card" onclick="showCoursesModal()">
+                    <i class="fas fa-book"></i>
+                    <h3>Course Details</h3>
+                    <p>Comprehensive curriculum overview</p>
+                    <button class="view-more-btn">View More</button>
+                </div>
+
+                <div class="category-card" onclick="showModal('timingModal')">
+                    <i class="fas fa-clock"></i>
+                    <h3>Timing & Fees</h3>
+                    <p>Schedule and pricing information</p>
+                    <button class="view-more-btn">View More</button>
+                </div>
+
+                <div class="category-card" onclick="scrollTo('contact')">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Contact Us</h3>
+                    <p>Reach out to us anytime</p>
+                    <button class="view-more-btn">View More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section id="products" style="background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Study Materials & Notes</h2>
+                <p>High-quality resources for your success</p>
+            </div>
+            <div id="productsContainer" class="products-grid">
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>Wait till new material is ready</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title" style="color: #fff;">
+                <h2 style="color: #fff;">Get In Touch</h2>
+                <p style="color: rgba(255, 255, 255, 0.9);">We'd love to hear from you</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p>Near Mission Compound<br>Jhansi, Uttar Pradesh</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>Phone</h3>
+                    <p><a href="tel:85420xxxxx" style="color: inherit;">85420xxxxx</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p><a href="mailto:suryanshbundela69@gmail.com" style="color: inherit;">suryanshbundela69@gmail.com</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Master Mind Classes. All rights reserved.</p>
+            <p style="font-size: 0.9rem; margin-top: 1rem; color: rgba(255, 255, 255, 0.7);">Master Mind Builds Master of World</p>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal('loginModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem;">Student Login</h2>
+            <div id="loginMessage"></div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginStudentId">Student ID *</label>
+                    <input type="text" id="loginStudentId" required placeholder="Enter your Student ID">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password *</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal('signupModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem;">Student Registration</h2>
+            <div id="signupMessage"></div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name *</label>
+                    <input type="text" id="signupName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="signupClass">Class *</label>
+                    <select id="signupClass" required>
+                        <option value="">Select Class</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10</option>
+                        <option value="11">Class 11</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone Number *</label>
+                    <input type="tel" id="signupPhone" required placeholder="Enter your phone number">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Gmail *</label>
+                    <input type="email" id="signupEmail" required placeholder="Enter your Gmail">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Create Password *</label>
+                    <input type="password" id="signupPassword" required placeholder="Create a strong password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+                <p style="margin-top: 1rem; color: #666;">Already have an account? <a href="#" onclick="hideModal('signupModal'); showLoginModal();" style="color: var(--accent);">Login here</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scholarship Modal -->
+    <div id="scholarshipModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="hideModal('scholarshipModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem;">Scholarship Program</h2>
+            <div style="background: #f8fafc; padding: 1.5rem; border-radius: 10px; margin-bottom: 2rem;">
+                <h3 style="color: var(--accent); margin-bottom: 1rem;">Scholarship Criteria</h3>
+                <p style="margin-bottom: 0.5rem;"><strong>Class 10 Scholarship:</strong> Minimum 85% in scholarship test</p>
+                <p style="margin-bottom: 1rem;"><strong>Class 12 Scholarship:</strong> Minimum 90% in scholarship test</p>
+                <p style="color: #666; font-size: 0.9rem;">Scholarships provide fee waiver and additional benefits based on performance.</p>
+            </div>
+            <h3 style="margin-bottom: 1rem;">Apply for Scholarship Exam</h3>
+            <form id="scholarshipForm">
+                <div class="form-group">
+                    <label for="scholarName">Full Name *</label>
+                    <input type="text" id="scholarName" required>
+                </div>
+                <div class="form-group">
+                    <label for="scholarClass">Class *</label>
+                    <select id="scholarClass" required>
+                        <option value="">Select Class</option>
+                        <option value="10">Class 10</option>
+                        <option value="12">Class 12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="scholarEmail">Email *</label>
+                    <input type="email" id="scholarEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="scholarPhone">Phone *</label>
+                    <input type="tel" id="scholarPhone" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Apply for Exam</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Timing Modal -->
+    <div id="timingModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="hideModal('timingModal')">×</button>
+            <h2 style="margin-bottom: 2rem;">Schedule & Pricing</h2>
+            <div style="background: #f8fafc; padding: 2rem; border-radius: 10px;">
+                <div style="margin-bottom: 2rem;">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Class Timing</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Class 9 & 11:</strong> 2:00 PM - 4:00 PM</p>
+                    <p style="margin-bottom: 1rem;"><strong>Class 10 & 12:</strong> 4:00 PM - 6:00 PM</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Monthly Fees</h3>
+                    <p style="margin-bottom: 0.5rem;"><strong>Class 9 & 10:</strong> ₹1,500/month</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Class 11:</strong> ₹700/subject/month</p>
+                    <p style="margin-bottom: 1rem;"><strong>Class 12:</strong> ₹900/subject/month</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Modal -->
+    <div id="dashboardModal" class="modal">
+        <div class="modal-content" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close" onclick="hideDashboard()">×</button>
+            <div class="user-dashboard" id="studentDashboard">
+                <div class="dashboard-header">
+                    <h2 id="studentName"></h2>
+                    <p id="studentInfo"></p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">📚 Classes Attended</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--primary);" id="attendanceValue">85%</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">📊 Exam Performance</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--primary);" id="examValue">78%</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">📅 Today's Status</h4>
+                        <p style="font-size: 1.2rem; color: #10b981; font-weight: 600;" id="todayStatus">Present</p>
+                    </div>
+                    <div class="dashboard-card">
+                        <h4 style="color: var(--accent); margin-bottom: 1rem;">📈 Overall Growth</h4>
+                        <p style="font-size: 2rem; font-weight: 700; color: var(--primary);" id="growthValue">+12%</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem;">Performance Chart</h3>
+                    <div class="chart-container">
+                        <div class="bar-chart">
+                            <div class="bar" style="height: 60%;">
+                                <span class="bar-value">60%</span>
+                                <span class="bar-label">Week 1</span>
+                            </div>
+                            <div class="bar" style="height: 72%;">
+                                <span class="bar-value">72%</span>
+                                <span class="bar-label">Week 2</span>
+                            </div>
+                            <div class="bar" style="height: 68%;">
+                                <span class="bar-value">68%</span>
+                                <span class="bar-label">Week 3</span>
+                            </div>
+                            <div class="bar" style="height: 78%;">
+                                <span class="bar-value">78%</span>
+                                <span class="bar-label">Week 4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close" onclick="hideModal('adminModal')">×</button>
+            <h2 style="margin-bottom: 1.5rem;">Admin Control Panel</h2>
+            <div class="admin-panel" id="adminPanel">
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" onclick="switchAdminTab('products')">Products</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('updates')">Updates</button>
+                    <button class="admin-tab-btn" onclick="switchAdminTab('notices')">Notices</button>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="productsTab" class="admin-tab-content show">
+                    <h3 style="margin-bottom: 1.5rem;">Manage Products</h3>
+                    <form id="addProductForm">
+                        <div class="form-group">
+                            <label for="productName">Product Name *</label>
+                            <input type="text" id="productName" required placeholder="e.g., Sample Papers">
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹) *</label>
+                            <input type="number" id="productPrice" required placeholder="300">
+                        </div>
+                        <div class="form-group">
+                            <label for="productDescription">Description *</label>
+                            <textarea id="productDescription" required placeholder="Product details" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </form>
+                    <div id="productsList" style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">Current Products</h4>
+                        <div id="adminProductsList">
+                            <p style="color: #999;">No products added yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Updates Tab -->
+                <div id="updatesTab" class="admin-tab-content">
+                    <h3 style="margin-bottom: 1.5rem;">Post Daily Updates</h3>
+                    <form id="addUpdateForm">
+                        <div class="form-group">
+                            <label for="updateTitle">Update Title *</label>
+                            <input type="text" id="updateTitle" required placeholder="e.g., New batch starts">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateContent">Content *</label>
+                            <textarea id="updateContent" required placeholder="Update details" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post Update</button>
+                    </form>
+                    <div id="updatesList" style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">Recent Updates</h4>
+                        <div id="adminUpdatesList">
+                            <p style="color: #999;">No updates posted yet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notices Tab -->
+                <div id="noticesTab" class="admin-tab-content">
+                    <h3 style="margin-bottom: 1.5rem;">Post Notices</h3>
+                    <form id="addNoticeForm">
+                        <div class="form-group">
+                            <label for="noticeTitle">Notice Title *</label>
+                            <input type="text" id="noticeTitle" required placeholder="e.g., Holiday announcement">
+                        </div>
+                        <div class="form-group">
+                            <label for="noticeContent">Content *</label>
+                            <textarea id="noticeContent" required placeholder="Notice details" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post Notice</button>
+                    </form>
+                    <div id="noticesList" style="margin-top: 2rem;">
+                        <h4 style="margin-bottom: 1rem;">Recent Notices</h4>
+                        <div id="adminNoticesList">
+                            <p style="color: #999;">No notices posted yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA STORAGE
+        let currentUser = null;
+        let products = [];
+        let updates = [];
+        let notices = [];
+        let searchHistory = [];
+        const adminEmails = ['suryanshbundela69@gmail.com'];
+
+        // AUTHENTICATION FUNCTIONS
+        function showLoginModal() {
+            showModal('loginModal');
+        }
+
+        function showSignupModal() {
+            showModal('signupModal');
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('show');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function hideDashboard() {
+            hideModal('dashboardModal');
+        }
+
+        // LOGIN FORM
+        document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const studentId = document.getElementById('loginStudentId').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (studentId && password) {
+                currentUser = {
+                    studentId: studentId,
+                    name: 'Student - ' + studentId,
+                    class: '12',
+                    email: 'student@example.com'
+                };
+                updateAuthUI();
+                hideModal('loginModal');
+                showSuccessMessage('Login successful!');
+                document.getElementById('loginForm').reset();
+                showDashboard();
+            }
+        });
+
+        // SIGNUP FORM
+        document.getElementById('signupForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const studentClass = document.getElementById('signupClass').value;
+            const phone = document.getElementById('signupPhone').value;
+            const email = document.getElementById('signupEmail').value;
+
+            if (name && studentClass && phone && email) {
+                currentUser = {
+                    studentId: 'STU' + Math.random().toString(36).substr(2, 9).toUpperCase(),
+                    name: name,
+                    class: studentClass,
+                    email: email,
+                    phone: phone
+                };
+                
+                // Send notification to admin
+                console.log('New student registration:', currentUser);
+                
+                updateAuthUI();
+                hideModal('signupModal');
+                showSuccessMessage('Registration successful! Your Student ID: ' + currentUser.studentId);
+                document.getElementById('signupForm').reset();
+                showDashboard();
+            }
+        });
+
+        // SCHOLARSHIP FORM
+        document.getElementById('scholarshipForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            showSuccessMessage('Scholarship application submitted! You will receive details on your email.');
+            this.reset();
+            hideModal('scholarshipModal');
+        });
+
+        // ADMIN FUNCTIONS
+        document.getElementById('addProductForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const product = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                price: document.getElementById('productPrice').value,
+                description: document.getElementById('productDescription').value
+            };
+            products.push(product);
+            renderAdminProducts();
+            this.reset();
+            showSuccessMessage('Product added successfully!');
+        });
+
+        document.getElementById('addUpdateForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const update = {
+                id: Date.now(),
+                title: document.getElementById('updateTitle').value,
+                content: document.getElementById('updateContent').value,
+                date: new Date().toLocaleDateString()
+            };
+            updates.unshift(update);
+            renderAdminUpdates();
+            this.reset();
+            showSuccessMessage('Update posted successfully!');
+        });
+
+        document.getElementById('addNoticeForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const notice = {
+                id: Date.now(),
+                title: document.getElementById('noticeTitle').value,
+                content: document.getElementById('noticeContent').value,
+                date: new Date().toLocaleDateString()
+            };
+            notices.unshift(notice);
+            renderAdminNotices();
+            this.reset();
+            showSuccessMessage('Notice posted successfully!');
+        });
+
+        function renderAdminProducts() {
+            const container = document.getElementById('adminProductsList');
+            if (products.length === 0) {
+                container.innerHTML = '<p style="color: #999;">No products added yet</p>';
+                return;
+            }
+            container.innerHTML = products.map(p => `
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h4 style="margin-bottom: 0.25rem;">${p.name}</h4>
+                        <p style="color: #666; font-size: 0.9rem;">₹${p.price}</p>
+                    </div>
+                    <button onclick="deleteProduct(${p.id})" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Delete</button>
+                </div>
+            `).join('');
+            updateProductsDisplay();
+        }
+
+        function renderAdminUpdates() {
+            const container = document.getElementById('adminUpdatesList');
+            if (updates.length === 0) {
+                container.innerHTML = '<p style="color: #999;">No updates posted yet</p>';
+                return;
+            }
+            container.innerHTML = updates.map(u => `
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 0.25rem;">${u.title}</h4>
+                    <p style="color: #666; font-size: 0.85rem; margin-bottom: 0.5rem;">${u.date}</p>
+                    <p style="margin-bottom: 0.5rem;">${u.content}</p>
+                    <button onclick="deleteUpdate(${u.id})" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminNotices() {
+            const container = document.getElementById('adminNoticesList');
+            if (notices.length === 0) {
+                container.innerHTML = '<p style="color: #999;">No notices posted yet</p>';
+                return;
+            }
+            container.innerHTML = notices.map(n => `
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h4 style="margin-bottom: 0.25rem;">${n.title}</h4>
+                    <p style="color: #666; font-size: 0.85rem; margin-bottom: 0.5rem;">${n.date}</p>
+                    <p style="margin-bottom: 0.5rem;">${n.content}</p>
+                    <button onclick="deleteNotice(${n.id})" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            renderAdminProducts();
+        }
+
+        function deleteUpdate(id) {
+            updates = updates.filter(u => u.id !== id);
+            renderAdminUpdates();
+        }
+
+        function deleteNotice(id) {
+            notices = notices.filter(n => n.id !== id);
+            renderAdminNotices();
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.remove('show'));
+            document.querySelectorAll('.admin-tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab + 'Tab').classList.add('show');
+            event.target.classList.add('active');
+        }
+
+        function updateProductsDisplay() {
+            const container = document.getElementById('productsContainer');
+            if (products.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <i class="fas fa-inbox"></i>
+                        <p>Wait till new material is ready</p>
+                    </div>
+                `;
+                return;
+            }
+            container.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-price">₹${p.price}</div>
+                        <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">${p.description}</p>
+                        <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.5rem;">Add to Cart</button>
+                        <button class="btn btn-secondary" style="width: 100%;">Order Now</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // SEARCH FUNCTIONALITY
+        const searchInput = document.getElementById('searchInput');
+        const searchSuggestions = document.getElementById('searchSuggestions');
+        const searchClear = document.getElementById('searchClear');
+
+        const searchData = [
+            { title: 'Class 9 Physics', category: 'Courses', keywords: ['physics', '9', 'science'] },
+            { title: 'JEE Mains Preparation', category: 'Courses', keywords: ['jee', 'mains', 'exam'] },
+            { title: 'NEET Biology', category: 'Courses', keywords: ['neet', 'biology', 'medical'] },
+            { title: 'Accountancy Notes', category: 'Materials', keywords: ['accountancy', 'notes', 'commerce'] },
+            { title: 'Our Teachers', category: 'Team', keywords: ['teachers', 'faculty', 'team'] },
+            { title: 'Student Achievements', category: 'Achievers', keywords: ['achievers', 'success', 'toppers'] },
+            { title: 'Fee Structure', category: 'Pricing', keywords: ['fees', 'pricing', 'cost'] },
+            { title: 'Contact Us', category: 'Contact', keywords: ['contact', 'phone', 'address'] },
+            { title: 'Scholarship Program', category: 'Scholarships', keywords: ['scholarship', 'award', 'grant'] }
+        ];
+
+        searchInput?.addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase().trim();
+            
+            if (!query) {
+                searchSuggestions.style.display = 'none';
+                searchClear.style.display = 'none';
+                return;
+            }
+
+            searchClear.style.display = 'block';
+
+            const matches = searchData.filter(item => 
+                item.title.toLowerCase().includes(query) ||
+                item.keywords.some(keyword => keyword.startsWith(query))
+            );
+
+            if (matches.length === 0) {
+                searchSuggestions.innerHTML = '<div class="suggestion-item" style="cursor: default;">No results found</div>';
+            } else {
+                searchSuggestions.innerHTML = matches.map((match, index) => `
+                    <div class="suggestion-item ${index === 0 ? 'active' : ''}" onclick="selectSuggestion('${match.title}')">
+                        <strong>${match.title}</strong>
+                        <p style="font-size: 0.8rem; color: #999; margin-top: 0.25rem;">${match.category}</p>
+                    </div>
+                `).join('');
+            }
+
+            searchSuggestions.style.display = 'block';
+        });
+
+        function selectSuggestion(title) {
+            searchInput.value = title;
+            searchSuggestions.style.display = 'none';
+            searchClear.style.display = 'block';
+            searchHistory.push(title);
+            console.log('Search:', title);
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            searchSuggestions.style.display = 'none';
+            searchClear.style.display = 'none';
+            searchInput.focus();
+        }
+
+        // AUTH UI UPDATE
+        function updateAuthUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            if (currentUser) {
+                loginBtn.style.display = 'none';
+                signupBtn.style.display = 'none';
+                logoutBtn.style.display = 'block';
+
+                // Check if admin
+                if (adminEmails.includes(currentUser.email)) {
+                    if (!document.querySelector('[onclick="showAdminPanel()"]')) {
+                        const adminLink = document.createElement('a');
+                        adminLink.href = '#';
+                        adminLink.style.color = '#fff';
+                        adminLink.style.textDecoration = 'none';
+                        adminLink.onclick = function(e) {
+                            e.preventDefault();
+                            showAdminPanel();
+                        };
+                        adminLink.innerHTML = '⚙️ Admin';
+                        document.querySelector('.nav-menu').appendChild(adminLink);
+                    }
+                }
+            } else {
+                loginBtn.style.display = 'block';
+                signupBtn.style.display = 'block';
+                logoutBtn.style.display = 'none';
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            updateAuthUI();
+            hideDashboard();
+            hideModal('adminModal');
+            showSuccessMessage('Logged out successfully!');
+        }
+
+        function showDashboard() {
+            if (!currentUser) return;
+            document.getElementById('studentName').textContent = currentUser.name;
+            document.getElementById('studentInfo').textContent = `Class ${currentUser.class} | Student ID: ${currentUser.studentId}`;
+            showModal('dashboardModal');
+        }
+
+        function showAdminPanel() {
+            if (!currentUser || !adminEmails.includes(currentUser.email)) {
+                showSuccessMessage('Admin access denied', 'error');
+                return;
+            }
+            renderAdminProducts();
+            renderAdminUpdates();
+            renderAdminNotices();
+            showModal('adminModal');
+        }
+
+        function showCoursesModal() {
+            alert('Courses:\n\n📚 Academic:\n• Class 9 & 10\n• Class 11 (Science & Commerce)\n• Class 12 (Science & Commerce)\n\n🎯 Competitive:\n• JEE Mains & Advanced\n• NEET\n• SSC CGL\n• CUET\n• Railways');
+        }
+
+        // UTILITY FUNCTIONS
+        function scrollTo(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function showSuccessMessage(message, type = 'success') {
+            const div = document.createElement('div');
+            div.className = 'success-message';
+            div.style.background = type === 'error' ? '#ef4444' : '#10b981';
+            div.textContent = message;
+            div.style.position = 'fixed';
+            div.style.top = '100px';
+            div.style.right = '20px';
+            div.style.zIndex = '3000';
+            div.style.maxWidth = '400px';
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 3000);
+        }
+
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navMenu').classList.remove('show');
+            });
+        });
+
+        // Close modals on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('show');
+                }
+            });
+        });
+
+        // Initialize
+        updateAuthUI();
+        updateProductsDisplay();
+    </script>
+</body>
+</html>
